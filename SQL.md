@@ -1,6 +1,6 @@
 ---
 date: 2026-12-24T09:00:00+07:00
-title: SQL Server Functions: String Functions
+title: SQL Server Functions (String Functions)
 group: SQL
 sorts: 36
 terms: "programing"
