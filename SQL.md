@@ -100,26 +100,37 @@ SELECT
 ```
 
 ## Security and Privacy
-
-Contain of information about security and privacy
+1. Risiko SQL Injection pada Dynamic SQL: Menggabungkan input pengguna secara langsung ke dalam string perintah SQL dinamis menggunakan operator +, CONCAT(), CONCAT_WS(), STUFF(), atau REPLACE() membuka celah SQL injection. Untuk nilai data, selalu gunakan parameterized queries atau sp_executesql daripada penggabungan string.
+2. Perlindungan Privasi melalui Penyamaran Data (Data Masking): Fungsi REPLICATE(), LEFT(), RIGHT(), STUFF(), dan REPLACE() dapat dipakai pada view atau lapisan pelaporan untuk menutupi sebagian informasi pribadi sensitif (seperti nomor telepon pada contoh code snipet 5, nomor kartu, atau alamat email) guna mendukung prinsip minimisasi data.
+3. Risiko Beban Sumber Daya (Denial of Service): Memanggil REPLICATE() atau SPACE() dengan nilai pengulangan sangat besar dari input yang tidak dibatasi dapat menguras memori server, sementara penggunaan pola wildcard PATINDEX() pada kolom teks berukuran besar dapat meningkatkan beban CPU secara signifikan.
 
 ## Technical Summary
-Contain of information about tecnical things
-
+1. Perilaku Nilai NULL: Pada pengaturan default (CONCAT_NULL_YIELDS_NULL aktif), operator + mengembalikan NULL jika salah satu operand bernilai NULL. Sebaliknya, CONCAT() memperlakukan NULL sebagai string kosong dan CONCAT_WS() mengabaikan argumen bernilai NULL.
+2. Pasangan Non-Unicode dan Unicode: Fungsi ASCII() dan CHAR() menangani kode karakter 1-byte (ASCII/halaman kode standar), sedangkan UNICODE() dan NCHAR() menangani kode karakter Unicode untuk simbol dan aksara non-Latin.
+3. erbedaan LEN() dan DATALENGTH(): LEN() menghitung jumlah karakter tanpa menyertakan spasi di akhir (trailing spaces), sedangkan DATALENGTH() menghitung ukuran penyimpanan aktual dalam satuan byte termasuk trailing spaces (misalnya 2 byte per unit UTF-16 pada tipe nchar/nvarchar)
 
 ## Spesifications
-
-Contain of information about technology spesification
+1. Tipe Data Input yang Didukung: char, varchar, varchar(max), nchar, nvarchar, nvarchar(max) (fungsi CONCAT(), FORMAT(), dan STR() juga menerima konversi implisit dari tipe numerik atau tanggal/waktu; DATALENGTH() menerima ekspresi bertipe data apa pun).
+2. Batas ASCII() dan CHAR(): CHAR() menerima kode bilangan bulat 0–255 untuk karakter 1-byte (nilai di luar rentang tersebut mengembalikan NULL).
+3. Batas QUOTENAME(): Input bertipe Unicode (sysname) maksimal 128 karakter; tipe kembalian nvarchar(258).
+4. Spesifikasi SOUNDEX() dan DIFFERENCE(): SOUNDEX() selalu menghasilkan kode fonetik 4 karakter (varchar(4)); DIFFERENCE() mengembalikan bilangan bulat 0 hingga 4 (4 berarti paling mirip).
+5. Nilai Default STR(): Parameter length bernilai default 10 dan decimals bernilai default 0 (maksimal 16 angka di belakang koma).
 
 ## Compability
-
-Contain of compability of subject to another technology, using table for this kind of informtion.
+Kompatibilitas ketersediaan fungsi berdasarkan versi Microsoft SQL Server:
+|Versi SQL Server|Dukungan Fungsi String|
+|----------------|----------------------|
+|SQL Server 2008 / sebelumnya|Mendukung fungsi klasik (ASCII, CHAR, CHARINDEX, DATALENGTH, DIFFERENCE, LEFT, LEN, LOWER, LTRIM, NCHAR, PATINDEX, QUOTENAME, REPLACE, REPLICATE, REVERSE, RIGHT, RTRIM, SOUNDEX, SPACE, STR, STUFF, SUBSTRING, UNICODE, UPPER, dan operator +).|
+|SQL Server 2012 – 2016|Menambahkan CONCAT() dan FORMAT() (beserta parameter opsional culture).|
+|SQL Server 2017 – 2019|Menambahkan CONCAT_WS(), TRIM(), dan TRANSLATE().|
+|SQL Server 2022+|Memperluas LTRIM() dan RTRIM() dengan parameter opsional characters, serta menambahkan opsi LEADING, TRAILING, dan BOTH pada TRIM().|
 
 ## Reference
+- Microsoft. (n.d.). String functions (Transact-SQL). Microsoft Learn.
+- W3Schools. (n.d.). SQL Server functions. https://www.w3schools.com/sql/sql_ref_sqlserver.asp
+- MotherDuck. (2026, July). String functions. https://motherduck.com/glossary/string-functions/
+- Maulayya, F. R. (2026, December 26). Belajar SQL dasar #14: Alias & fungsi string. SantriKoding. https://santrikoding.com/belajar-sql-dasar-14-alias-fungsi-string
 
-list of reference for documentation compilation, Use APA Style of citation
-- ref 1
-- ref 2
 
 
 
