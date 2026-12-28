@@ -2,7 +2,7 @@
 date: 2026-12-24T09:00:00+07:00
 title: Java Regular Expressions
 group: JAVA
-sorts: 36
+sorts: 85
 terms: "programing"
 owner: Fakhrul Rozi Armadani
 description: Rangkuman lengkap Java Regular Expressions dalam bahasa Indonesia berdasarkan referensi W3Schools, mencakup pengertian, dan 5 contoh kodenya
