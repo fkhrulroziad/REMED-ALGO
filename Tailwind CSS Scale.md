@@ -2,7 +2,7 @@
 date: 2026-12-28T20:06:00+07:00
 title: "Tailwind CSS: Scale"
 group: "Tailwind CSS"
-sorts: 2
+sorts: 150
 terms: "programing"
 owner: Fakhrul Rozi Armadani
 description: "Rangkuman lengkap utilitas Scale pada Tailwind CSS v2 dalam bahasa Indonesia berdasarkan dokumentasi resmi Tailwind CSS."
