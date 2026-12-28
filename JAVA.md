@@ -80,7 +80,7 @@ Kuantifikator menentukan kuantitas:
 
 Berikut ini adalah beberapa penerapan contoh code dari Java Annotations dan Regular Expressions
 
-###  code snipet 1 
+###  code snipet 1 (Java Annotations)
 Menggunakan `@Deprecated` untuk menandai metode lama yang sebaiknya tidak digunakan lagi:
 
 ```
@@ -96,7 +96,7 @@ public class Main {
 }
 ```
 
-###  code snipet 2 
+###  code snipet 2 (Java Annotations)
 Menggunakan `@SuppressWarnings` untuk menyembunyikan peringatan kompilator saat menggunakan koleksi tanpa tipe *generic* (*raw type*):
 
 ```
@@ -111,7 +111,7 @@ public class Main {
   }
 }
 ```
-###  code snipet 3 
+###  code snipet 3 (Java Annotations)
 Menggunakan `@FunctionalInterface` agar *interface* dijamin hanya memiliki satu metode abstrak dan dapat dipakai dengan ekspresi *lambda*:
 
 ```
@@ -128,7 +128,7 @@ public class Main {
 }
 ```
 
-###  code snipet 4 
+###  code snipet 4 (Regular Expression (RegEx))
 Mencari dan menampilkan seluruh angka di dalam string menggunakan metakarakter `\\d+` dan `matcher.group()`:
 
 ```
@@ -147,7 +147,7 @@ public class Main {
 }
 ```
 
-###  code snipet 5 
+###  code snipet 5 (Regular Expression (RegEx))
 Mengganti semua spasi berlebih menjadi satu spasi menggunakan metode bawaan `String.replaceAll()` yang menerima pola RegEx:
 
 ```
