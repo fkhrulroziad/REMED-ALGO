@@ -35,7 +35,7 @@ Berikut ini adalah beberapa penerapan contoh dari cakupan fungsi string dalam Da
 Mengubah `Map` menjadi string JSON dengan `jsonEncode()`, sekaligus menampilkan versi berindentasi rapi (*pretty print*) menggunakan `JsonEncoder.withIndent()`:
 
 ```
-dart import 'dart:convert';
+import 'dart:convert';
 
 void main() {
   Map<String, dynamic> person = {
@@ -60,7 +60,7 @@ void main() {
 Mengubah objek JSON menjadi `Map` menggunakan `jsonDecode()` lalu mengakses nilainya berdasarkan *key*:
 
 ```
-dart import 'dart:convert';
+import 'dart:convert';
 
 void main() {
   String json = '{"name": "Liam", "age": 25, "city": "Oslo"}';
@@ -76,7 +76,7 @@ void main() {
 Mengubah array JSON menjadi `List` dan menampilkannya dengan perulangan `for`:
 
 ```
-dart import 'dart:convert';
+import 'dart:convert';
 
 void main() {
   String json = '[{"fruit": "Apple", "price": 3}, {"fruit": "Banana", "price": 2}]';
@@ -92,7 +92,7 @@ void main() {
 Menangani string JSON yang tidak valid (memakai tanda kutip tunggal) menggunakan `try` dan `on FormatException`:
 
 ```
-dart import 'dart:convert';
+import 'dart:convert';
 
 void main() {
   String json = "{'name': 'Liam'}";
@@ -110,7 +110,7 @@ void main() {
 Mengonversi JSON ke objek *class* kustom (`fromJson`) dan sebaliknya (`toJson`):
 
 ```
-dart import 'dart:convert';
+import 'dart:convert';
 
 class Book {
   final String title;
