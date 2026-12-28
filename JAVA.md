@@ -84,7 +84,7 @@ Berikut ini adalah beberapa penerapan contoh code dari Java Annotations dan Regu
 Menggunakan `@Deprecated` untuk menandai metode lama yang sebaiknya tidak digunakan lagi:
 
 ```
-java public class Main {
+public class Main {
   @Deprecated
   static void oldMethod() {
     System.out.println("This method is deprecated.");
