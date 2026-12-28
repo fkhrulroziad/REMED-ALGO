@@ -2,7 +2,7 @@
 date: 2026-12-28T19:20:00+07:00
 title: "CSS @property"
 group: "CSS"
-sorts: 2
+sorts: 83
 terms: "programing"
 owner: Fakhrul Rozi Armadani
 description: "Rangkuman lengkap aturan CSS @property dalam bahasa Indonesia berdasarkan referensi W3Schools, mencakup tabel deskriptor, 5 contoh kode, keamanan dan privasi, ringkasan teknis, spesifikasi, kompatibilitas, serta daftar referensi APA."
@@ -19,7 +19,7 @@ Berbeda dengan variabel CSS biasa yang diperlakukan browser sebagai teks mentah,
 Berikut deskriptor wajib yang digunakan di dalam aturan **`@property`** berdasarkan referensi W3Schools:
 
 | Descriptor | Description | Parameter / Value | Description |
-| :--- | :--- | :--- | :--- |
+| --- | --- | --- | --- |
 | `syntax` | Menentukan tipe data yang diizinkan untuk *custom property* tersebut. | `'<color>'`, `'<length>'`, `'<angle>'`, `'<percentage>'`, `'<integer>'`, `'<number>'`, `'*'`, dll. | (syntax) Wajib. String tipe data CSS yang valid; tanda `'*'` mengizinkan tipe apa pun. |
 | `inherits` | Menentukan apakah nilai *custom property* akan diwariskan ke elemen anak atau tidak. | `true` / `false` | (inherits) Wajib. Nilai boolean (`true` = diwariskan, `false` = tidak diwariskan). |
 | `initial-value` | Menetapkan nilai awal (*default*) bagi *custom property* yang juga berfungsi sebagai *fallback* bila nilai tidak valid. | Nilai sesuai `syntax` | (initial-value) Wajib (kecuali jika `syntax` bernilai `'*'`). Contoh: `#c0ffee`, `0deg`, `100px`. |
@@ -32,7 +32,7 @@ Berikut lima contoh sederhana penggunaan **`@property`** pada CSS:
 
 Mendefinisikan `@property` bertipe `<color>` dan menggunakannya pada elemen:
 
-```css
+```
 @property --my-bg-color {
   syntax: "<color>";
   inherits: true;
@@ -49,7 +49,7 @@ div {
 
 Menganimasikan warna latar belakang menggunakan `transition` pada `@property`:
 
-```css
+```
 @property --box-color {
   syntax: "<color>";
   inherits: false;
@@ -72,7 +72,7 @@ Menganimasikan warna latar belakang menggunakan `transition` pada `@property`:
 
 Menganimasikan sudut (`<angle>`) pada gradien *conic-gradient*:
 
-```css
+```
 @property --angle {
   syntax: "<angle>";
   inherits: false;
@@ -98,7 +98,7 @@ Menganimasikan sudut (`<angle>`) pada gradien *conic-gradient*:
 
 Menangani nilai tidak valid secara otomatis (otomatis kembali ke `initial-value`):
 
-```css
+```
 @property --card-padding {
   syntax: "<length>";
   inherits: false;
@@ -117,7 +117,7 @@ Menangani nilai tidak valid secara otomatis (otomatis kembali ke `initial-value`
 
 Mengontrol pewarisan nilai dengan `inherits: false` agar elemen anak tidak ikut mewarisi perubahan:
 
-```css
+```
 @property --border-size {
   syntax: "<length>";
   inherits: false;
@@ -155,10 +155,10 @@ Mengontrol pewarisan nilai dengan `inherits: false` agar elemen anak tidak ikut 
 ## Compability
 
 | Fitur | Chrome | Edge | Firefox | Safari | Opera |
-| :--- | :---: | :---: | :---: | :---: | :---: |
+| --- | --- | --- | --- | --- | --- |
 | **`@property` Rule** | 85+ | 85+ | 128+ | 15.4+ | 71+ |
 
 ## Reference
 
 * MDN Web Docs. (n.d.). *@property*. Mozilla. https://developer.mozilla.org/en-US/docs/Web/CSS/@property
-* W3Schools. (n.d.). *CSS @property*. Diakses 28 Desember 2026, dari https://www.w3schools.com/css/css3_property.asp
+* W3Schools. (n.d.). *CSS @property*. https://www.w3schools.com/css/css3_property.asp
