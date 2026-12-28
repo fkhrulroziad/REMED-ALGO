@@ -78,33 +78,23 @@ Kuantifikator menentukan kuantitas:
 
 ## Example
 
-Berikut ini adalah beberapa penerapan contoh dari cakupan fungsi string dalam Dart JSON
+Berikut ini adalah beberapa penerapan contoh code dari Java Annotations dan Regular Expressions
 
 ###  code snipet 1 
-Mengubah `Map` menjadi string JSON dengan `jsonEncode()`, sekaligus menampilkan versi berindentasi rapi (*pretty print*) menggunakan `JsonEncoder.withIndent()`:
+Menggunakan `@Deprecated` untuk menandai metode lama yang sebaiknya tidak digunakan lagi:
 
 ```
-dart
-import 'dart:convert';
+java public class Main {
+  @Deprecated
+  static void oldMethod() {
+    System.out.println("This method is deprecated.");
+  }
 
-void main() {
-  Map<String, dynamic> person = {
-    'name': 'Anna',
-    'age': 31,
-    'student': false,
-    'languages': ['Dart', 'Python'],
-  };
-
-  String json = jsonEncode(person);
-  print(json);
-  print(json.runtimeType);
-
-  // Versi berindentasi rapi (pretty print)
-  JsonEncoder encoder = JsonEncoder.withIndent('  ');
-  print(encoder.convert(person));
+  public static void main(String[] args) {
+    oldMethod();
+  }
 }
 ```
-
 
 ###  code snipet 2 
 Mengubah objek JSON menjadi `Map` menggunakan `jsonDecode()` lalu mengakses nilainya berdasarkan *key*:
