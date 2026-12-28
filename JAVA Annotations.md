@@ -2,7 +2,7 @@
 date: 2026-12-24T09:00:00+07:00
 title: Java Annotations
 group: JAVA
-sorts: 1
+sorts: 84
 terms: "programing"
 owner: Fakhrul Rozi Armadani
 description: Rangkuman lengkap Java Annotations dalam bahasa Indonesia berdasarkan referensi W3Schools, mencakup pengertian, dan 5 contoh kodenya
