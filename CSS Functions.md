@@ -2,7 +2,7 @@
 date: 2026-12-28T19:20:00+07:00
 title: "CSS Functions"
 group: "CSS"
-sorts: 84
+sorts: 85
 terms: "programing"
 owner: Fakhrul Rozi Armadani
 description: "Rangkuman lengkap CSS Functions dalam bahasa Indonesia berdasarkan referensi W3Schools, mencakup tabel fungsi matematika, warna, transformasi, dan referensi beserta 5 contoh kode."
@@ -16,18 +16,18 @@ description: "Rangkuman lengkap CSS Functions dalam bahasa Indonesia berdasarkan
 
 Berikut daftar fungsi CSS yang paling sering digunakan berdasarkan referensi W3Schools:
 
-| Function | Description | Parameter | Description |
-| :--- | :--- | :--- | :--- |
-| `calc()` | Melakukan perhitungan matematika (`+`, `-`, `*`, `/`) untuk menentukan nilai properti CSS. | `expression` | (expression) Wajib. Ekspresi matematika (spasi wajib di sekitar `+` dan `-`). |
-| `min()` | Memilih nilai terkecil dari daftar nilai yang dipisahkan koma. | `value1, value2, ...` | Wajib. Dua atau lebih nilai atau ekspresi yang akan dibandingkan. |
-| `max()` | Memilih nilai terbesar dari daftar nilai yang dipisahkan koma. | `value1, value2, ...` | Wajib. Dua atau lebih nilai atau ekspresi yang akan dibandingkan. |
-| `clamp()` | Membatasi suatu nilai di antara batas minimum dan batas maksimum. | `min, preferred, max` | Wajib. Nilai batas bawah, nilai ideal, dan nilai batas atas. |
-| `var()` | Menyisipkan nilai dari *custom property* (variabel CSS). | `name, fallback` | (name) Wajib. Nama variabel `--*`. <br> (fallback) Opsional. Nilai cadangan. |
-| `rgb()` / `rgba()` | Mendefinisikan warna menggunakan model *Red-Green-Blue* (dan *Alpha* untuk transparansi). | `red, green, blue, alpha` | Wajib untuk RGB (`0`–`255`); `alpha` opsional (`0`–`1`). |
-| `hsl()` / `hsla()` | Mendefinisikan warna berdasarkan *Hue*, *Saturation*, dan *Lightness* (serta *Alpha*). | `hue, sat, light, alpha` | Wajib untuk HSL; `alpha` opsional. |
-| `linear-gradient()` | Membuat gambar latar berupa gradien warna lurus. | `direction, color-stop1, ...` | (direction) Opsional. Arah/sudut. <br> (color-stop) Wajib. Minimal dua warna. |
-| `attr()` | Mengambil nilai dari suatu atribut pada elemen HTML yang dipilih (umumnya pada `content`). | `attribute-name` | Wajib. Nama atribut HTML (contoh: `href`, `data-label`). |
-| `url()` | Memuat sumber daya eksternal seperti gambar latar atau file font. | `path` | Wajib. Alamat URL atau *path* file sumber daya. |
+| Function | Description | 
+| --- | --- | 
+| `calc()` | Melakukan perhitungan matematika (`+`, `-`, `*`, `/`) untuk menentukan nilai properti CSS. | 
+| `min()` | Memilih nilai terkecil dari daftar nilai yang dipisahkan koma. |
+| `max()` | Memilih nilai terbesar dari daftar nilai yang dipisahkan koma. | 
+| `clamp()` | Membatasi suatu nilai di antara batas minimum dan batas maksimum. |
+| `var()` | Menyisipkan nilai dari *custom property* (variabel CSS). |
+| `rgb()` / `rgba()` | Mendefinisikan warna menggunakan model *Red-Green-Blue* (dan *Alpha* untuk transparansi). | 
+| `hsl()` / `hsla()` | Mendefinisikan warna berdasarkan *Hue*, *Saturation*, dan *Lightness* (serta *Alpha*). |
+| `linear-gradient()` | Membuat gambar latar berupa gradien warna lurus. |
+| `attr()` | Mengambil nilai dari suatu atribut pada elemen HTML yang dipilih (umumnya pada `content`). | 
+| `url()` | Memuat sumber daya eksternal seperti gambar latar atau file font. |
 
 ## Example
 
@@ -37,7 +37,7 @@ Berikut lima contoh sederhana penggunaan **CSS Functions**:
 
 Menggunakan `calc()` untuk menghitung lebar elemen secara fleksibel:
 
-```css
+```
 .sidebar-layout {
   position: absolute;
   left: 50px;
@@ -52,7 +52,7 @@ Menggunakan `calc()` untuk menghitung lebar elemen secara fleksibel:
 
 Menggunakan `min()` dan `max()` untuk membuat lebar responsif tanpa *media query*:
 
-```css
+```
 .box-min {
   background-color: #87cefa;
   width: min(50%, 300px);
@@ -70,7 +70,7 @@ Menggunakan `min()` dan `max()` untuk membuat lebar responsif tanpa *media query
 
 Menggunakan `clamp()` untuk ukuran huruf responsif (*fluid typography*):
 
-```css
+```
 h1 {
   font-size: clamp(1.5rem, 4vw, 3rem);
   color: #1e3a8a;
@@ -81,7 +81,7 @@ h1 {
 
 Menggunakan `linear-gradient()` dan `rgba()` untuk latar belakang dan efek transparansi:
 
-```css
+```
 .hero {
   background: linear-gradient(90deg, rgba(30, 144, 255, 0.9), rgba(0, 206, 209, 0.8));
   color: white;
@@ -93,7 +93,7 @@ Menggunakan `linear-gradient()` dan `rgba()` untuk latar belakang dan efek trans
 
 Menggunakan `attr()` untuk menampilkan URL tautan di sebelah teks saat dicetak atau ditampilkan:
 
-```css
+```
 a::after {
   content: " (" attr(href) ")";
   font-size: 0.85em;
@@ -119,7 +119,7 @@ a::after {
 ## Compability
 
 | Fungsi | Chrome | Edge | Firefox | Safari | Opera |
-| :--- | :---: | :---: | :---: | :---: | :---: |
+| --- | --- | --- | --- | --- |--- |
 | **`calc()`** | 26+ | 12+ | 16+ | 7+ | 15+ |
 | **`min()`, `max()`, `clamp()`** | 79+ | 79+ | 75+ | 13.1+ | 66+ |
 | **`linear-gradient()`** | 26+ | 12+ | 16+ | 6.1+ | 12.1+ |
@@ -127,4 +127,4 @@ a::after {
 ## Reference
 
 * MDN Web Docs. (n.d.). *CSS value functions*. Mozilla. https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Functions
-* W3Schools. (n.d.). *CSS Functions*. Diakses 28 Desember 2026, dari https://www.w3schools.com/css/css_functions.asp
+* W3Schools. (n.d.). *CSS Functions*. https://www.w3schools.com/css/css_functions.asp
