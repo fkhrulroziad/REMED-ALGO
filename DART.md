@@ -2,7 +2,7 @@
 date: 2026-12-24T09:00:00+07:00
 title: DART JSON
 group: DART
-sorts: 1
+sorts: 81
 terms: "programing"
 owner: Fakhrul Rozi Armadani
 description: Rangkuman lengkap Dart JSON dalam bahasa Indonesia berdasarkan referensi W3Schools, mencakup pengenalan dart:convert, daftar fungsi dan metode encode/decode, serta 5 contoh kode dari bahasa pemograman Dart terutama pada Dart JSON.
