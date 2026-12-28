@@ -97,98 +97,73 @@ public class Main {
 ```
 
 ###  code snipet 2 
-Mengubah objek JSON menjadi `Map` menggunakan `jsonDecode()` lalu mengakses nilainya berdasarkan *key*:
+Menggunakan `@SuppressWarnings` untuk menyembunyikan peringatan kompilator saat menggunakan koleksi tanpa tipe *generic* (*raw type*):
 
 ```
-dart
-import 'dart:convert';
+import java.util.ArrayList;
 
-void main() {
-  String json = '{"name": "Liam", "age": 25, "city": "Oslo"}';
-  Map<String, dynamic> user = jsonDecode(json);
-
-  print(user['name']);
-  print(user['age'] + 1);
-  print(user['city']);
+public class Main {
+  @SuppressWarnings("unchecked")
+  public static void main(String[] args) {
+    ArrayList cars = new ArrayList();
+    cars.add("Volvo");
+    System.out.println(cars);
+  }
 }
 ```
-
 ###  code snipet 3 
-Mengubah array JSON menjadi `List` dan menampilkannya dengan perulangan `for`:
+Menggunakan `@FunctionalInterface` agar *interface* dijamin hanya memiliki satu metode abstrak dan dapat dipakai dengan ekspresi *lambda*:
 
 ```
-dart
-import 'dart:convert';
+@FunctionalInterface
+interface Greeting {
+  void sayHello(String name);
+}
 
-void main() {
-  String json = '[{"fruit": "Apple", "price": 3}, {"fruit": "Banana", "price": 2}]';
-  List<dynamic> items = jsonDecode(json);
-
-  for (var item in items) {
-    print('${item['fruit']} costs ${item['price']} dollars');
+public class Main {
+  public static void main(String[] args) {
+    Greeting greet = (name) -> System.out.println("Hello, " + name);
+    greet.sayHello("Ani");
   }
 }
 ```
 
 ###  code snipet 4 
-Menangani string JSON yang tidak valid (memakai tanda kutip tunggal) menggunakan `try` dan `on FormatException`:
+Mencari dan menampilkan seluruh angka di dalam string menggunakan metakarakter `\\d+` dan `matcher.group()`:
 
 ```
-dart
-import 'dart:convert';
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-void main() {
-  String json = "{'name': 'Liam'}";
+public class Main {
+  public static void main(String[] args) {
+    Pattern pattern = Pattern.compile("\\d+");
+    Matcher matcher = pattern.matcher("Order 123, Total 4500");
 
-  try {
-    var data = jsonDecode(json);
-    print(data);
-  } on FormatException {
-    print('This is not valid JSON');
+    while (matcher.find()) {
+      System.out.println("Found number: " + matcher.group());
+    }
   }
 }
 ```
 
 ###  code snipet 5 
-Mengonversi JSON ke objek *class* kustom (`fromJson`) dan sebaliknya (`toJson`):
+Mengganti semua spasi berlebih menjadi satu spasi menggunakan metode bawaan `String.replaceAll()` yang menerima pola RegEx:
 
 ```
-dart
-import 'dart:convert';
-
-class Book {
-  final String title;
-  final int pages;
-
-  Book(this.title, this.pages);
-
-  factory Book.fromJson(Map<String, dynamic> json) {
-    return Book(json['title'] as String, json['pages'] as int);
+public class Main {
+  public static void main(String[] args) {
+    String text = "Belajar   Java    RegEx";
+    String result = text.replaceAll("\\s+", " ");
+    System.out.println(result);
   }
-
-  Map<String, dynamic> toJson() {
-    return {'title': title, 'pages': pages};
-  }
-}
-
-void main() {
-  Book book = Book.fromJson(jsonDecode('{"title": "Dune", "pages": 412}'));
-  print('${book.title} has ${book.pages} pages');
-
-  Book newBook = Book('Emma', 474);
-  print(jsonEncode(newBook.toJson()));
 }
 ```
 
 ## Security and Privacy
-1. Validasi JSON dari Sumber Eksternal: Data JSON dari API, berkas, atau input pengguna harus selalu dibungkus dengan `try` dan `on FormatException` saat memanggil `jsonDecode()` agar aplikasi tidak *crash* ketika menerima format tidak valid.
-2. Pengecekan Tipe Data (*Type Safety*): Karena `jsonDecode()` mengembalikan tipe `dynamic`, lakukan pemeriksaan tipe (`is String`, `is int`) atau *casting* yang aman di dalam `fromJson()` agar tidak memicu *runtime error*.
-3. Minimisasi Data Sensitif: Hindari menyertakan data rahasia (seperti kata sandi atau token internal) ke dalam `toJson()` apabila objek akan dikirim melalui jaringan atau disimpan di log.
+
 
 ## Technical Summary
-1. Tanda Kutip Ganda Wajib: JSON selalu menggunakan tanda kutip ganda (`"`) untuk string dan *key*; tanda kutip tunggal (`'`) menyebabkan `FormatException`.
-2. Pemetaan Tipe Otomatis: Objek JSON dipetakan menjadi `Map<String, dynamic>`, array JSON menjadi `List<dynamic>`, angka menjadi `int`/`double`, boolean menjadi `bool`, dan `null` tetap menjadi `null`.
-3. Panggilan Otomatis `toJson()`: Jika sebuah objek memiliki metode `toJson()`, `jsonEncode(newBook)` akan memanggilnya secara otomatis dan memberi hasil yang sama dengan `jsonEncode(newBook.toJson())`.
 
 ## Spesifications
 
