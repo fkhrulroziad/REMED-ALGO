@@ -1,11 +1,11 @@
 ---
 date: 2026-12-24T09:00:00+07:00
-title: Java Annotations dan Java Regular Expressions
+title: Java Annotations
 group: JAVA
-sorts: 36
+sorts: 1
 terms: "programing"
 owner: Fakhrul Rozi Armadani
-description: Rangkuman lengkap Java Annotations  dan Java Regular Expressions dalam bahasa Indonesia berdasarkan referensi W3Schools, mencakup pengertian, dan 5 contoh kodenya
+description: Rangkuman lengkap Java Annotations dalam bahasa Indonesia berdasarkan referensi W3Schools, mencakup pengertian, dan 5 contoh kodenya
 ---
 
 ## General
@@ -14,10 +14,6 @@ description: Rangkuman lengkap Java Annotations  dan Java Regular Expressions da
 2. Menandai metode atau kelas yang sudah usang (deprecated) agar tidak lagi digunakan.
 3. Menginstruksikan kompilator agar mengabaikan peringatan tertentu.
 4. Menyediakan metadata untuk framework modern seperti Spring, Jakarta EE, dan JUnit.
-- Regular Expression (RegEx) adalah urutan karakter yang membentuk sebuah pola pencarian (search pattern). Pola ini digunakan untuk mencari, mencocokkan, memvalidasi, atau mengganti teks di dalam sebuah string. Pada bahasa Java, dukungan RegEx disediakan secara bawaan melalui paket java.util.regex yang berisi tiga kelas utama:
-1. Pattern: mendefinisikan pola pencarian yang sudah dikompilasi (compiled pattern).
-2. Matcher: digunakan untuk mencari dan mencocokkan pola terhadap string masukan.
-3. PatternSyntaxException: menandakan adanya kesalahan sintaks pada pola ekspresi reguler.
   
 ## Attribute
 - Java Annotations
@@ -33,54 +29,12 @@ description: Rangkuman lengkap Java Annotations  dan Java Regular Expressions da
 | `@Retention` | *Meta-annotation* yang menentukan seberapa lama sebuah anotasi dipertahankan (`SOURCE`, `CLASS`, atau `RUNTIME`). |
 | `@Target` | *Meta-annotation* yang membatasi di elemen kode mana sebuah anotasi boleh diterapkan (misalnya `TYPE`, `METHOD`, `FIELD`). |
 ---
-- Regular Expression (RegEx)
----
-1. Flags
-Parameter (flag) dalam compile()metode tersebut mengubah cara pencarian dilakukan. Berikut beberapa di antaranya:
-- Pattern.CASE_INSENSITIVE- Huruf besar dan kecil akan diabaikan saat melakukan pencarian.
-- Pattern.LITERAL- Karakter khusus dalam pola tidak akan memiliki arti khusus dan akan diperlakukan sebagai karakter biasa saat melakukan pencarian.
-- Pattern.UNICODE_CASE- Gunakan ini bersamaan dengan CASE_INSENSITIVEbendera untuk mengabaikan perbedaan huruf besar dan kecil di luar alfabet Inggris.
-2. Regular Expression Patterns
-Parameter pertama dari Pattern.compile()metode ini adalah pola. Ini menjelaskan apa yang sedang dicari. Tanda kurung digunakan untuk menemukan rentang karakter:
----
-|Expression|Description|
-|---|---|
-|[abc]|Temukan satu karakter dari pilihan di dalam kurung|
-|[^abc]|Temukan satu karakter yang TIDAK berada di antara tanda kurung|
-|[0-9]|Temukan satu karakter dari rentang 0 hingga 9|
----
-3. Metacharacters
-Metakarakter adalah karakter yang memiliki makna khusus:
----
-|Metacharacter|Description|
-|---|---|
-|||Temukan kecocokan untuk salah satu pola yang dipisahkan oleh |, seperti: cat|dog|fish|
-|.|Temukan satu saja kemunculan karakter apa pun|
-|^|Menemukan kecocokan di awal string, contohnya: ^Hello|
-|$|Menemukan kecocokan di akhir string, contohnya: World$|
-|\d|Temukan satu digit|
-|\s|Temukan karakter spasi|
-|\b|Find a match at the beginning of a word like this: \bWORD, or at the end of a word like this: WORD\b|
-|\uxxxx|Temukan karakter Unicode yang ditentukan oleh angka heksadesimal xxxx|
----
-4. Quantifiers
-Kuantifikator menentukan kuantitas:
----
-|Quantifier|Description|
-|---|---|
-|n+|Mencocokkan string apa pun yang mengandung setidaknya satu huruf n.|
-|n*|Mencocokkan string apa pun yang berisi nol atau lebih kemunculan huruf n.|
-|n?|Mencocokkan string apa pun yang berisi nol atau satu kemunculan n.|
-|n{x}|Mencocokkan string apa pun yang memuat urutan sebanyak n karakter 'X'|
-|n{x,y}|Mencocokkan string apa pun yang mengandung urutan n sebanyak X hingga Y kali|
-|n{x,}|Mencocokkan string apa pun yang memuat urutan yang terdiri dari setidaknya X karakter 'n'|
----
 
 ## Example
 
-Berikut ini adalah beberapa penerapan contoh code dari Java Annotations dan Regular Expressions
+Berikut ini adalah beberapa penerapan contoh code dari Java Annotations
 
-###  code snipet 1 (Java Annotations)
+###  code snipet 1 
 Menggunakan `@Deprecated` untuk menandai metode lama yang sebaiknya tidak digunakan lagi:
 
 ```
@@ -96,7 +50,7 @@ public class Main {
 }
 ```
 
-###  code snipet 2 (Java Annotations)
+###  code snipet 2 
 Menggunakan `@SuppressWarnings` untuk menyembunyikan peringatan kompilator saat menggunakan koleksi tanpa tipe *generic* (*raw type*):
 
 ```
@@ -111,7 +65,7 @@ public class Main {
   }
 }
 ```
-###  code snipet 3 (Java Annotations)
+###  code snipet 3 
 Menggunakan `@FunctionalInterface` agar *interface* dijamin hanya memiliki satu metode abstrak dan dapat dipakai dengan ekspresi *lambda*:
 
 ```
@@ -128,52 +82,80 @@ public class Main {
 }
 ```
 
-###  code snipet 4 (Regular Expression (RegEx))
-Mencari dan menampilkan seluruh angka di dalam string menggunakan metakarakter `\\d+` dan `matcher.group()`:
-
+###  code snipet 4 
+Menggunakan @Override untuk memastikan metode di subclass benar-benar menimpa metode dari superclass:
 ```
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+class Animal {
+  public void makeSound() {
+    System.out.println("Animal sound");
+  }
+}
+
+class Dog extends Animal {
+  @Override
+  public void makeSound() {
+    System.out.println("Woof woof");
+  }
+}
 
 public class Main {
   public static void main(String[] args) {
-    Pattern pattern = Pattern.compile("\\d+");
-    Matcher matcher = pattern.matcher("Order 123, Total 4500");
-
-    while (matcher.find()) {
-      System.out.println("Found number: " + matcher.group());
-    }
+    Dog myDog = new Dog();
+    myDog.makeSound();
   }
 }
 ```
 
-###  code snipet 5 (Regular Expression (RegEx))
-Mengganti semua spasi berlebih menjadi satu spasi menggunakan metode bawaan `String.replaceAll()` yang menerima pola RegEx:
-
+###  code snipet 5 
+Membuat custom annotation menggunakan @interface dan menerapkannya pada sebuah metode:
 ```
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+
+@Retention(RetentionPolicy.RUNTIME)
+@interface Info {
+  String author();
+  int version() default 1;
+}
+
 public class Main {
+  @Info(author = "Fakhrul", version = 2)
+  public static void showInfo() {
+    System.out.println("Method with custom annotation");
+  }
+
   public static void main(String[] args) {
-    String text = "Belajar   Java    RegEx";
-    String result = text.replaceAll("\\s+", " ");
-    System.out.println(result);
+    showInfo();
   }
 }
 ```
 
 ## Security and Privacy
-
+- Penggunaan @SuppressWarnings Berlebihan: Menyembunyikan peringatan unchecked atau deprecation secara sembarangan dapat menutupi potensi celah keamanan (bug tipe data atau API usang yang tidak lagi aman). Gunakan hanya pada baris atau metode yang benar-benar sudah diverifikasi.
+- Paparan Metadata pada Runtime: Anotasi dengan RetentionPolicy.RUNTIME disimpan di dalam bytecode dan dapat dibaca melalui Java Reflection. Hindari menyimpan informasi sensitif (seperti kunci API, kredensial, atau data pribadi) di dalam nilai atribut anotasi.
+- Penyalahgunaan Reflection: Jika framework membaca anotasi custom secara dinamis tanpa validasi, input yang tidak terkendali dapat memicu perilaku tak terduga. Batasi ruang lingkup pemakaian anotasi dengan @Target.
 
 ## Technical Summary
-
+1. Tidak Mengubah Alur Eksekusi Langsung: Anotasi bekerja sebagai metadata; tanpa compiler check, annotation processor, atau kode reflection, anotasi tidak mengeksekusi logika apa pun. Tiga Kebijakan Retensi:
+- RetentionPolicy.SOURCE: dibuang saat kompilasi (contoh: @Override, @SuppressWarnings).
+- RetentionPolicy.CLASS: disimpan di file .class, tetapi tidak dimuat saat runtime (nilai bawaan).
+- RetentionPolicy.RUNTIME: tetap tersedia saat runtime dan dapat dibaca lewat Reflection.
+2. Kompilasi Lebih Aman: @Override mencegah kesalahan ketik (typo) nama metode atau perbedaan parameter yang sering menyebabkan metode baru tercipta alih-alih menimpa metode induk.
+  
 ## Spesifications
 
 ## Compability
+Tabel perbandingan padanan fitur metadata/anotasi pada berbagai bahasa pemrograman:
+
+| Bahasa / Platform | Istilah Fitur | Contoh Sintaks | Kegunaan Utama |
+| --- | --- | --- | --- |
+| **Java** | Annotations | `@Override`, `@Deprecated` | Metadata untuk kompilator, *tools*, dan *runtime* |
+| **C# / .NET** | Attributes | `[Obsolete]`, `[HttpGet]` | Metadata untuk kompilator dan *reflection* |
+| **Python** | Decorators | `@staticmethod`, `@property` | Membungkus/memodifikasi perilaku fungsi atau kelas |
+| **TypeScript / JavaScript** | Decorators | `@Component`, `@Injectable` | Metadata dan konfigurasi kelas/metode |
+| **Kotlin** | Annotations | `@Deprecated`, `@JvmStatic` | Metadata yang kompatibel penuh dengan Java |
 
 
 ## Reference
-- Dart. (n.d.). dart:convert library. Dart API documentation. https://api.dart.dev/dart-convert/dart-convert-library.html
-- W3Schools. (n.d.). Dart JSON. https://www.w3schools.com/dart/dart_json.php
-
-
-
-
+- Oracle. (n.d.). Annotations (The Java Tutorials). https://docs.oracle.com/javase/tutorial/java/annotations/
+- W3Schools. (n.d.). Java annotations. https://www.w3schools.com/java/java_annotations.asp
